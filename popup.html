@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>English Learning</title>
+  <script src="popup.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <h1>📚 English Learning Daily</h1>
+  </div>
+
+  <div class="container">
+    <div class="start-section" id="start-screen">
+      <h2>Nhập chủ đề bạn muốn học?</h2>
+      
+      <div class="start-form">
+          <input type="text" id="topicInput" placeholder="Ví dụ: Thể thao, Thời tiết..." class="topic-input">
+          
+          <p id="error-message" class="error-text"></p>
+          
+          <button id="startLearningBtn" class="primary-btn">🔍 Bắt đầu Học</button>
+          <button id="randomTopicBtn" class="secondary-btn">🎲 Ngẫu nhiên</button>
+      </div>
+  </div>
+
+    <div class="topic-display hidden" id="topicDisplay">Chủ đề đang học: Thể thao</div>
+
+    <div class="hidden" id="lesson-screen">
+      <div class="vocab-card">
+        <div class="word-header">
+          <div>
+            <div class="word" id="word"></div>
+            <div class="phonetic" id="phonetic"></div>
+          </div>
+          <div class="speaker" id="wordSpeaker">🔊</div>
+        </div>
+        <div class="divider"></div>
+        <div class="meaning-label">Nghĩa:</div>
+        <div class="meaning" id="meaning"></div>
+        <div class="example-box">
+          <div class="example" id="example"></div>
+          <div class="translation" id="example-vi"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-card">
+          <div class="question-title"><span>💬</span> Câu hỏi hàng ngày</div>
+          <div class="qa-box">
+              <div class="label">Question</div>
+              <div class="qa-row">
+                  <div class="qa-content-text">
+                      <div class="qa-text" id="question">Do you like delicious food?</div>
+                      <div class="qa-translation" id="question-vi">Bạn có thích đồ ăn ngon không?</div>
+                  </div>
+                  <div class="mini-speaker" id="questionSpeaker">🔊</div>
+              </div>
+          </div>
+          <div class="qa-box answer">
+              <div class="label">Answer</div>
+              <div class="qa-row">
+                  <div class="qa-content-text">
+                      <div class="qa-text" id="answer">Yes, I do.</div>
+                      <div class="qa-translation" id="answer-vi">Có, tôi thích.</div>
+                  </div>
+                  <div class="mini-speaker" id="answerSpeaker">🔊</div>
+              </div>
+          </div>
+      </div>
+      </div>
+      <button class="next-btn" id="nextBtn"><span>🤖</span><span>Tạo bài mới</span></button>
+    </div>
+  </div>
+</body>
+</html>

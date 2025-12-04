@@ -1,0 +1,360 @@
+/* ====================================================
+   I. THIẾT LẬP CƠ BẢN VÀ POPUP
+   ====================================================
+*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 380px;
+    height: 550px;
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #4b6cb7, #182848);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    background: #ffffff;
+    padding: 12px 20px;
+    text-align: left;
+    border-bottom: 2px solid #5d5cff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    flex-shrink: 0;
+}
+
+.header h1 {
+    color: #5d5cff;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.container {
+    background: #f7f9fc;
+    padding: 20px;
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ====================================================
+   II. START SCREEN (Màn hình nhập chủ đề)
+   ====================================================
+*/
+.start-section {
+    flex-shrink: 0;
+    margin-bottom: 20px;
+}
+
+.start-section h2 {
+    font-size: 16px;
+    color: #34495e;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.start-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    align-items: center;
+}
+
+.topic-input {
+    grid-column: 1 / span 2;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    border: 2px solid #ced4da;
+    border-radius: 8px;
+    box-sizing: border-box;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: border-color 0.3s;
+}
+
+.topic-input:focus {
+    border-color: #5d5cff;
+    outline: none;
+}
+
+.error-text {
+    grid-column: 1 / span 2;
+    color: #e74c3c;
+    font-size: 12px;
+    text-align: left;
+}
+
+.primary-btn, .secondary-btn {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.15s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primary-btn {
+    background-color: #5d5cff;
+    color: white;
+}
+
+.secondary-btn {
+    background-color: #2ecc71;
+    color: white;
+}
+
+.primary-btn:hover, .secondary-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.topic-display {
+    font-size: 15px;
+    color: #34495e;
+    font-weight: 700;
+    padding: 12px 15px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    border: 2px solid #5d5cff;
+    box-shadow: 0 3px 8px rgba(93, 92, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.topic-display::before {
+    content: '✨';
+    margin-right: 6px;
+    font-size: 18px;
+}
+
+/* ====================================================
+   III. LESSON SCREEN (Thẻ từ vựng và câu hỏi)
+   ====================================================
+*/
+.vocab-card {
+    background: #4b6cb7;
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.word-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: nowrap;
+}
+
+.word {
+    font-size: 2.2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.speaker {
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.phonetic {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.3);
+    margin: 10px 0;
+}
+
+.meaning-label {
+    font-size: 15px;
+    margin-bottom: 5px;
+    font-weight: 300;
+}
+
+.meaning {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.example-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.example {
+    font-size: 14px;
+}
+
+.translation {
+    font-size: 13px;
+    opacity: 0.7;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* --- Question Card --- */
+.question-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.question-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.qa-box {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.qa-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.qa-content-text {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.label {
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5d5cff;
+    margin-bottom: 5px;
+    display: inline-block;
+    border-radius: 4px;
+    background: #eef1f5;
+}
+
+.qa-text {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 2px;
+    color: #2c3e50;
+    line-height: 1.3;
+}
+
+.qa-translation {
+    font-size: 13px;
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.mini-speaker {
+    width: 35px;
+    height: 35px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #5d5cff;
+    color: white;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(93, 92, 255, 0.4);
+    transition: background-color 0.2s;
+}
+
+.mini-speaker:hover {
+    background-color: #4b4bd6;
+}
+
+
+/* --- Next Button --- */
+.next-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 15px;
+    flex-shrink: 0;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+    transition: transform 0.15s, box-shadow 0.2s;
+}
+
+.next-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(230, 126, 34, 0.6);
+}
+
+/* ====================================================
+   IV. SCROLLBAR VÀ MEDIA QUERIES (Tối ưu)
+   ====================================================
+*/
+.container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.container::-webkit-scrollbar-thumb {
+    background: #95a5a6;
+    border-radius: 4px;
+}
+
+.container::-webkit-scrollbar-track {
+    background: #f7f9fc;
+}
+
+@media screen and (max-width: 400px) {
+    .start-form {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .topic-input, .error-text, .primary-btn, .secondary-btn {
+        grid-column: 1 / span 1;
+    }
+    .topic-input {
+        order: -3;
+    }
+    .error-text {
+        order: -2;
+    }
+    .primary-btn {
+        order: -1;
+    }
+}
