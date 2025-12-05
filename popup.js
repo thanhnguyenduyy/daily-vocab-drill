@@ -1,4 +1,4 @@
-const GEMINI_API_KEY = "AIzaSyCa59zrws3lTf9cYmnkVSPDAzThuux9YHQ";
+const GEMINI_API_KEY = "YOUR_KEY";
 const API_URL = `https://generativelanguage.googleapis.com/v1/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
 
 // --- Biến toàn cục ---
@@ -74,20 +74,34 @@ async function getNewLesson(topic = "", loadingBtn = null) {
     if (topic) currentTopic = topic;
     else if (loadingBtn === 'random') currentTopic = "Ngẫu nhiên";
 
-    // Bật nút loading tương ứng
+    // Bật loading icon
     if (loadingBtn === 'start') toggleStartBtn(true);
     else if (loadingBtn === 'random') toggleRandomBtn(true);
     else if (loadingBtn === 'next') toggleNextBtn(true);
 
-    let promptText = `Tạo 1 bài học tiếng Anh, tối đa 50 từ. Trả về MẢNG JSON: [{word:"",phonetic:"",meaning:"",example:"",exampleVi:"",question:"",questionVi:"",answer:"",answerVi:""}]. Lưu ý: Trường "meaning" phải là NGHĨA TIẾNG VIỆT. Không thêm văn bản khác.`;
+    // Lấy danh sách từ đã dùng cho chủ đề này
+    let usedWords = JSON.parse(localStorage.getItem("usedWords_" + currentTopic) || "[]");
+
+    // ===== PROMPT =====
+    let promptText = `
+    Tạo 1 bài học tiếng Anh, tối đa 50 từ.
+    Trả về MẢNG JSON: [{word:"",phonetic:"",meaning:"",example:"",exampleVi:"",question:"",questionVi:"",answer:"",answerVi:""}].
+    Lưu ý: Trường "meaning" phải là NGHĨA TIẾNG VIỆT. Không thêm văn bản khác.
+    `;
 
     if (currentTopic && currentTopic !== "Ngẫu nhiên") {
-        promptText += ` Chủ đề của bài học: ${currentTopic}.`;
+        promptText += `Chủ đề của bài học: ${currentTopic}. `;
     } else if (loadingBtn === 'random') {
-        promptText += " Chủ đề phải được chọn ngẫu nhiên.";
+        promptText += "Chủ đề phải được chọn ngẫu nhiên. ";
     }
 
-    const bodyPayload = { contents: [{ role: "user", parts: [{ text: promptText }] }] };
+    if (usedWords.length > 0) {
+        promptText += `Không được sử dụng lại các từ sau: ${JSON.stringify(usedWords)}.`;
+    }
+
+    const bodyPayload = {
+        contents: [{ role: "user", parts: [{ text: promptText }] }]
+    };
 
     try {
         const response = await fetch(API_URL, {
@@ -106,6 +120,12 @@ async function getNewLesson(topic = "", loadingBtn = null) {
 
         if (lessonArray && lessonArray.length > 0) {
             const newLesson = lessonArray[0];
+
+            let usedWords = JSON.parse(localStorage.getItem("usedWords_" + currentTopic) || "[]");
+            let newWord = newLesson.word.toLowerCase();
+            if (!usedWords.includes(newWord)) usedWords.push(newWord);
+            localStorage.setItem("usedWords_" + currentTopic, JSON.stringify(usedWords));
+
             lessons = [newLesson];
             currentIndex = 0;
             localStorage.setItem('currentTopic', currentTopic);
@@ -147,8 +167,8 @@ function loadLesson() {
     if (lessons.length === 0) {
         elements.word.textContent = "Hãy bắt đầu học!";
         elements.meaning.textContent = "Nhập chủ đề và bấm 'Bắt đầu Học' hoặc chọn 'Ngẫu nhiên'!";
-        Object.keys(elements).filter(k => !['word','meaning','topicDisplay','startScreen','lessonScreen'].includes(k))
-            .forEach(k => { if(elements[k]) elements[k].textContent = ""; });
+        Object.keys(elements).filter(k => !['word', 'meaning', 'topicDisplay', 'startScreen', 'lessonScreen'].includes(k))
+            .forEach(k => { if (elements[k]) elements[k].textContent = ""; });
         elements.topicDisplay.textContent = `Chủ đề đang học: Chưa chọn`;
         elements.startScreen.classList.remove('hidden');
         elements.lessonScreen.classList.add('hidden');
@@ -199,7 +219,7 @@ function highlightWord(text, word) {
 }
 
 // --- DOM Loaded ---
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
     loadState();
     loadLesson();
 
